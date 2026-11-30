@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Spot - Find and reserve parking in Baguio</title>
+  <link rel="stylesheet" href="PrimeSpot.css" />
+  <script src="PrimeSpot.js" defer></script>
+</head>
+<body>
+
+  <!-- Top navbar with burger menu -->
+  <header class="navbar">
+    <div class="logo-area">
+      <img src="primespotlogo.png" class="nav-logo-img" alt="Prime Spot logo" onerror="this.style.display='none'">
+      <h1>Prime Spot</h1>
+    </div>
+
+    <div class="nav-right">
+      <p class="nav-subtitle">Find and reserve parking spots in Baguio</p>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#samples">App Sample</a>
+      <a href="#values">Core Values</a>
+      <a href="#find">Find Parking</a>
+      <a href="#vision">Vision &amp; Mission</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero banner: photo 1 -->
+  <section class="banner hero">
+    <img src="C:\Users\Zer Corderouw\Desktop\baguiohills.jpeg" alt="Misty hills and rooftops of Baguio City at dawn" class="banner-img">
+    <div class="banner-content">
+      <h2>Parking in Baguio is hiding in plain sight</h2>
+      <p>Prime Spot connects drivers looking for convenient parking in Baguio City with public spaces and private garage hosts.</p>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- About -->
+    <section class="about-card" id="about">
+      <div class="about-logo-box">
+        <img src="primespotlogo.png" class="main-logo-img" alt="Prime Spot logo" onerror="this.style.display='none'">
+        <span class="logo-text">PRIME SPOT</span>
+      </div>
+      <div class="about-text">
+        <h3>This is</h3>
+        <h2>PRIME SPOT</h2>
+        <p>
+          Prime Spot is a website and app concept for finding parking in two kinds of places: <strong>public parking</strong> lots and streets, and <strong>private parking</strong> spaces that homeowners rent out, such as a garage or a driveway.
+        </p>
+        <p>
+          You have <strong>30 minutes to pull in</strong>. If your plans change or you don't make it, your space unlocks and you're refunded automatically.
+        </p>
+      </div>
+    </section>
+
+    <!-- App samples -->
+<section class="app-sample-section" id="samples">
+  <h2 class="section-title">App Sample</h2>
+  <div class="phones-grid">
+    <div class="phone-item">
+      <div class="phone-title">Home screen</div>
+      <div class="phone-frame">
+        <img src="C:\Users\Zer Corderouw\Desktop\homescreen.jpg" alt="Prime Spot home screen">
+      </div>
+    </div>
+    <div class="phone-item">
+      <div class="phone-title">Listing a Parking Space</div>
+      <div class="phone-frame">
+        <img src="C:\Users\Zer Corderouw\Desktop\listingaparkingspace.jpg" alt="Listing a parking space">
+      </div>
+    </div>
+    <div class="phone-item">
+      <div class="phone-title">Reservation of space</div>
+      <div class="phone-frame">
+        <img src="C:\Users\Zer Corderouw\Desktop\reservationofspace.jpg" alt="Reserving a parking space">
+      </div>
+    </div>
+    <div class="phone-item">
+      <div class="phone-title">Paying</div>
+      <div class="phone-frame">
+        <img src="C:\Users\Zer Corderouw\Desktop\paying.jpg" alt="Payment and checkout">
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Core values -->
+    <section class="core-values-section" id="values">
+      <h2 class="section-title">Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-num">1</div>
+          <h4>Fairness by Design</h4>
+          <p>The 30-minute arrival window means hosts never hold empty spaces for no-shows, and drivers are refunded right away if plans change.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">2</div>
+          <h4>Certainty Over Circling</h4>
+          <p>Drivers know where they will park before they head up Baguio's roads, so there's no hunting for a spot on narrow city streets.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">3</div>
+          <h4>Community-Powered Ease</h4>
+          <p>Unused driveways and private land become steady extra income for local residents, and visitors get a direct, reliable service.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">4</div>
+          <h4>Decongesting the Pines</h4>
+          <p>Every reserved driveway means one less car circling Burnham Park and Session Road, which eases traffic and keeps the mountain air cleaner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find parking -->
+    <section class="find-search-section" id="find">
+      <h2 class="section-title">Find Parking</h2>
+      <div class="find-search-grid">
+        <div class="interactive-card">
+          <h4>How it works</h4>
+          <ol>
+            <li>Search for the place you are going to.</li>
+            <li>Pick a parking spot near it.</li>
+            <li>Reserve and park.</li>
+          </ol>
+
+          <h4 class="discount-title">Discounts</h4>
+          <div class="discount-table">
+            <div class="row"><span>October</span><span>2%</span></div>
+            <div class="row"><span>November</span><span>3%</span></div>
+            <div class="row"><span>December</span><span>7%</span></div>
+          </div>
+        </div>
+
+        <div class="interactive-card">
+          <div class="search-bar-mock">Search a place in Baguio City...</div>
+          <div class="location-grid">
+            <div class="loc-btn">Session Road</div>
+            <div class="loc-btn">Burnham Park</div>
+            <div class="loc-btn">SM City Baguio</div>
+            <div class="loc-btn">Baguio Cathedral</div>
+            <div class="loc-btn">Camp John Hay</div>
+            <div class="loc-btn">Mines View Park</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Vision and mission banner: photo 2 -->
+  <section class="banner vision-banner" id="vision">
+    <img src="C:\Users\Zer Corderouw\Desktop\baguiomountains.jpeg" alt="Green mountains and a winding road above a Cordillera town" class="banner-img">
+    <div class="banner-content">
+      <div class="vm-block">
+        <h2>Our Vision</h2>
+        <p>Making parking in Baguio easier to find and reserve by showing drivers the public and private spaces near where they are going, and giving owners a simple way to rent out a space they aren't using.</p>
+      </div>
+      <div class="vm-block">
+        <h2>Our Mission</h2>
+        <p>A Baguio where drivers know where they will park before they leave home, and fewer cars circle the same few streets looking for a spot. Property owners earn from what they have, and city roads stay clear and breathable.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq-container-card">
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>Who can list a parking space?</h4>
+            <p>Anyone with a space to rent out, like a garage, a driveway, or a private lot.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Is parking free?</h4>
+            <p>Some public spots are free. Reserved spots have a price that is shown before you book.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Can I cancel a reservation?</h4>
+            <p>Yes, but only before your parking time starts.</p>
+          </div>
+          <div class="faq-item">
+            <h4>How do I extend my stay?</h4>
+            <p>You can extend your reservation on the website if the spot is still available.</p>
+          </div>
+        </div>
+        <div class="footer-note">
+          Prime Spot &bull; Baguio City &bull; Concept page, not a working service yet
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Closing banner: photo 1 again -->
+  <section class="banner closing-banner" id="contact">
+    <img src="C:\Users\Zer Corderouw\Desktop\baguioclouds.jpeg" alt="" class="banner-img">
+    <div class="banner-content">
+      <h2>Thank you!</h2>
+      <div class="sub-q">Questions?</div>
+      <p>Find your spot in Baguio.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <footer>
+      <div class="left">
+        <div>Prime Spot</div>
+        <div>Baguio City, Philippines</div>
+      </div>
+      <div class="right">
+        <div>Tel: 123-456-789</div>
+        <div>Email: info@primespot.com</div>
+        <div>Social: @primespotph</div>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
