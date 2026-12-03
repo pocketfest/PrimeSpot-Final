@@ -272,6 +272,20 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 .contact .php-email-form button[type=submit]{color:var(--contrast-color);background:var(--accent-color);border:0;padding:10px 30px;transition:.4s;border-radius:50px}
 .contact .php-email-form button[type=submit]:hover{background:color-mix(in srgb,var(--accent-color),transparent 25%)}
 .contact .contact-map{width:100%;height:300px;border:0;margin-top:20px}
+	/* Reservation calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-head{font-weight:700;font-size:13px;color:#6c757d;padding:4px 0}
+.cal-day{border:1px solid #47b2e4;background:#fff;color:#0d6efd;border-radius:6px;padding:8px 0;font-size:14px;transition:.2s}
+.cal-day:hover:not(:disabled){background:#e8f6fd}
+.cal-day:disabled{border-color:#dee2e6;color:#b5bcc4;background:#f5f6f8;cursor:not-allowed;text-decoration:line-through}
+.cal-day.is-full{border-color:#dc3545;color:#dc3545;background:#fdecee}
+.cal-day.is-selected{background:#47b2e4;color:#fff;border-color:#47b2e4}
+.cal-day.is-full.is-selected{background:#dc3545;color:#fff;border-color:#dc3545}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.legend-full{background:#dc3545}
+.legend-sel{background:#47b2e4}
+#placeList .list-group-item{cursor:pointer}
+#placeList .list-group-item i{color:var(--accent-color);margin-right:8px}
 </style>
 </head>
 
@@ -525,77 +539,60 @@ section,.section{color:var(--default-color);background-color:var(--background-co
   </div>
 </section>
 
-<!-- Pop-up Modal for December 2026 -->
+<!-- Pop-up Modal: place search + reservation calendar -->
 <div class="modal fade" id="decemberModal" tabindex="-1" aria-labelledby="decemberModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content text-dark">
       <div class="modal-header">
-        <h5 class="modal-title fw-bold" id="decemberModalLabel">December 2026 - 2027 — Parking Reservation</h5>
+        <h5 class="modal-title fw-bold" id="decemberModalLabel">Parking Reservation</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p class="small text-muted mb-3">Select a date in December to check or reserve a spot:</p>
-        
-        <div class="dec-calendar-grid text-center">
-          <!-- Days of the Week -->
-          <div class="fw-bold text-secondary">Sun</div>
-          <div class="fw-bold text-secondary">Mon</div>
-          <div class="fw-bold text-secondary">Tue</div>
-          <div class="fw-bold text-secondary">Wed</div>
-          <div class="fw-bold text-secondary">Thu</div>
-          <div class="fw-bold text-secondary">Fri</div>
-          <div class="fw-bold text-secondary">Sat</div>
 
-          <!-- Empty slots before Dec 1 (Tuesday) -->
-          <div></div>
-          <div></div>
-
-          <!-- December 1 - 31 -->
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">1</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">2</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">3</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">4</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">5</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">6</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">7</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">8</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">9</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">10</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">11</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">12</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">13</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">14</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">15</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">16</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">17</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">18</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">19</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">20</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">21</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">22</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">23</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">24</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">25</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">26</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">27</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">28</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">29</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">30</button>
-          <button type="button" class="btn btn-outline-primary btn-sm day-btn">31</button>
+        <!-- Step 1: search a place -->
+        <div id="stepPlace">
+          <label for="placeSearch" class="form-label small text-muted">Search a place in Baguio City</label>
+          <input type="text" id="placeSearch" class="form-control" placeholder="e.g. Session Road" autocomplete="off">
+          <div id="placeList" class="list-group mt-2"></div>
         </div>
 
-        <!-- Feedback message when a user clicks a date -->
-        <div id="selectedDateText" class="alert alert-info mt-3 mb-0 py-2 d-none"></div>
+        <!-- Step 2: calendar -->
+        <div id="stepCalendar" class="d-none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div><span class="small text-muted">Place:</span> <strong id="chosenPlace"></strong></div>
+            <button type="button" id="changePlace" class="btn btn-link btn-sm p-0">Change place</button>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <button type="button" id="prevMonth" class="btn btn-outline-secondary btn-sm"><i class="bi bi-chevron-left"></i></button>
+            <strong id="monthLabel"></strong>
+            <button type="button" id="nextMonth" class="btn btn-outline-secondary btn-sm"><i class="bi bi-chevron-right"></i></button>
+          </div>
+          <div class="cal-grid text-center">
+            <div class="cal-head">Sun</div><div class="cal-head">Mon</div><div class="cal-head">Tue</div>
+            <div class="cal-head">Wed</div><div class="cal-head">Thu</div><div class="cal-head">Fri</div><div class="cal-head">Sat</div>
+          </div>
+          <div id="calDays" class="cal-grid text-center"></div>
+          <div class="small text-muted mt-2">
+            <span class="legend-dot legend-full"></span> Full / holiday
+            <span class="legend-dot legend-sel ms-3"></span> Selected
+          </div>
+          <div id="availabilityBox" class="alert mt-3 mb-0 d-none"></div>
+        </div>
+
+        <!-- Success -->
+        <div id="successBox" class="d-none text-center py-4">
+          <i class="bi bi-check-circle-fill text-success" style="font-size:3.5rem"></i>
+          <h4 class="mt-2 fw-bold">You're all set!</h4>
+          <p id="successDetail" class="mb-0 text-muted"></p>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <a href="#work-process" class="btn btn-primary" data-bs-dismiss="modal">Proceed to Parking</a>
+        <button type="button" id="reserveBtn" class="btn btn-primary d-none" disabled>Reserve</button>
       </div>
     </div>
   </div>
 </div>
-</section>
-
 <section id="vision" class="vision section">
   <div class="container section-title" data-aos="fade-up"><h2>Vision &amp; Mission</h2><p>Where we're headed</p></div>
   <div class="container">
@@ -1016,6 +1013,203 @@ section,.section{color:var(--default-color);background-color:var(--background-co
     img.addEventListener('error', function () { img.onerror = null; img.src = avatar; }, { once: true });
     if (img.complete && img.naturalWidth === 0) img.src = avatar;
   });
+})();
+</script>
+
+	<script>
+(function () {
+  "use strict";
+
+  // Today in the Philippines (12/4/2026). To use the real date later: new Date()
+  const TODAY = new Date(2026, 11, 4);
+  const START = { y: 2026, m: 11 };   // Dec 2026
+  const END   = { y: 2027, m: 11 };   // Dec 2027
+
+  // spots = total parking spots at that place
+  const PLACES = [
+    { name: "SM City Baguio", spots: 40 },
+    { name: "Baguio Cathedral", spots: 12 },
+    { name: "Camp John Hay", spots: 30 },
+    { name: "Mines View Park", spots: 25 },
+    { name: "Session Road", spots: 15 },
+    { name: "Burnham Park", spots: 35 },
+    { name: "Baguio Center Mall", spots: 20 },
+    { name: "Porta Vaga Mall", spots: 20 },
+    { name: "Wright Park", spots: 18 },
+    { name: "Baguio Botanical Garden", spots: 16 },
+    { name: "Baguio Convention and Cultural Center", spots: 22 },
+    { name: "Dominican Hill Eco Park", spots: 14 }
+  ];
+
+  // Holidays = full reservations. Edit or add dates here (YYYY-MM-DD).
+  const HOLIDAYS = {
+    "2026-12-08": "Feast of the Immaculate Conception",
+    "2026-12-24": "Christmas Eve",
+    "2026-12-25": "Christmas Day",
+    "2026-12-30": "Rizal Day",
+    "2026-12-31": "New Year's Eve",
+    "2027-01-01": "New Year's Day",
+    "2027-02-06": "Chinese New Year",
+    "2027-02-25": "EDSA People Power Anniversary",
+    "2027-03-25": "Maundy Thursday",
+    "2027-03-26": "Good Friday",
+    "2027-03-27": "Black Saturday",
+    "2027-04-09": "Araw ng Kagitingan",
+    "2027-05-01": "Labor Day",
+    "2027-06-12": "Independence Day",
+    "2027-08-21": "Ninoy Aquino Day",
+    "2027-08-30": "National Heroes Day",
+    "2027-09-01": "Baguio City Charter Day",
+    "2027-11-01": "All Saints' Day",
+    "2027-11-30": "Bonifacio Day",
+    "2027-12-08": "Feast of the Immaculate Conception",
+    "2027-12-24": "Christmas Eve",
+    "2027-12-25": "Christmas Day",
+    "2027-12-30": "Rizal Day",
+    "2027-12-31": "New Year's Eve"
+  };
+
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const FULL_MSG = "Full reservation. Please pick another date for reservation.";
+
+  const $ = id => document.getElementById(id);
+  const stepPlace = $("stepPlace"), stepCalendar = $("stepCalendar"), successBox = $("successBox");
+  const placeSearch = $("placeSearch"), placeList = $("placeList");
+  const calDays = $("calDays"), monthLabel = $("monthLabel");
+  const prevBtn = $("prevMonth"), nextBtn = $("nextMonth");
+  const box = $("availabilityBox"), reserveBtn = $("reserveBtn");
+  const modalEl = $("decemberModal");
+
+  const pad = n => String(n).padStart(2, "0");
+  const keyOf = (y, m, d) => y + "-" + pad(m + 1) + "-" + pad(d);
+  const startOfToday = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+
+  let place = null, viewY = START.y, viewM = START.m, selected = null;
+  const booked = {}; // keeps counts updated after a reservation in this session
+
+  function hash(s) {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+  function reservedCount(p, k) {
+    const id = p.name + "|" + k;
+    if (booked[id] !== undefined) return booked[id];
+    return hash(id) % (p.spots + 1);   // demo numbers; replace with real data later
+  }
+  function isFull(p, k) {
+    return !!HOLIDAYS[k] || reservedCount(p, k) >= p.spots;
+  }
+
+  /* ---------- Step 1: search ---------- */
+  function renderPlaces(q) {
+    const term = (q || "").trim().toLowerCase();
+    const list = PLACES.filter(p => p.name.toLowerCase().includes(term));
+    placeList.innerHTML = list.length
+      ? list.map(p => '<button type="button" class="list-group-item list-group-item-action" data-name="' + p.name + '"><i class="bi bi-geo-alt-fill"></i>' + p.name + '</button>').join("")
+      : '<div class="text-muted small p-2">No places found.</div>';
+  }
+  placeSearch.addEventListener("input", () => renderPlaces(placeSearch.value));
+  placeList.addEventListener("click", e => {
+    const btn = e.target.closest("[data-name]");
+    if (!btn) return;
+    place = PLACES.find(p => p.name === btn.dataset.name);
+    $("chosenPlace").textContent = place.name;
+    viewY = START.y; viewM = START.m; selected = null;
+    stepPlace.classList.add("d-none");
+    stepCalendar.classList.remove("d-none");
+    reserveBtn.classList.remove("d-none");
+    reserveBtn.disabled = true;
+    box.classList.add("d-none");
+    renderCalendar();
+  });
+  $("changePlace").addEventListener("click", () => {
+    stepCalendar.classList.add("d-none");
+    reserveBtn.classList.add("d-none");
+    stepPlace.classList.remove("d-none");
+    placeSearch.focus();
+  });
+
+  /* ---------- Step 2: calendar ---------- */
+  function renderCalendar() {
+    monthLabel.textContent = MONTHS[viewM] + " " + viewY;
+    prevBtn.disabled = (viewY === START.y && viewM === START.m);
+    nextBtn.disabled = (viewY === END.y && viewM === END.m);
+
+    const firstDay = new Date(viewY, viewM, 1).getDay();
+    const total = new Date(viewY, viewM + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < firstDay; i++) html += "<div></div>";
+    for (let d = 1; d <= total; d++) {
+      const k = keyOf(viewY, viewM, d);
+      const past = new Date(viewY, viewM, d) < startOfToday;
+      const cls = ["cal-day"];
+      if (!past && isFull(place, k)) cls.push("is-full");
+      if (k === selected) cls.push("is-selected");
+      html += '<button type="button" class="' + cls.join(" ") + '" data-key="' + k + '" data-day="' + d + '"' + (past ? " disabled" : "") + ">" + d + "</button>";
+    }
+    calDays.innerHTML = html;
+  }
+  prevBtn.addEventListener("click", () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCalendar(); });
+  nextBtn.addEventListener("click", () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCalendar(); });
+
+  calDays.addEventListener("click", e => {
+    const btn = e.target.closest(".cal-day");
+    if (!btn || btn.disabled) return;
+    selected = btn.dataset.key;
+    renderCalendar();
+    showAvailability();
+  });
+
+  function prettyDate(k) {
+    const [y, m, d] = k.split("-").map(Number);
+    return MONTHS[m - 1] + " " + d + ", " + y;
+  }
+
+  function showAvailability() {
+    box.classList.remove("d-none", "alert-info", "alert-danger");
+    if (isFull(place, selected)) {
+      box.classList.add("alert-danger");
+      const note = HOLIDAYS[selected] ? '<div class="small mb-1">' + HOLIDAYS[selected] + "</div>" : "";
+      box.innerHTML = note + "<strong>" + FULL_MSG + "</strong>";
+      reserveBtn.disabled = true;
+    } else {
+      const reserved = reservedCount(place, selected);
+      const left = place.spots - reserved;
+      box.classList.add("alert-info");
+      box.innerHTML =
+        "<strong>" + prettyDate(selected) + "</strong> at " + place.name +
+        '<div class="mt-1">Total parking spots: <strong>' + place.spots + "</strong></div>" +
+        "<div>People reserved: <strong>" + reserved + "</strong></div>" +
+        "<div>Spots left: <strong>" + left + "</strong></div>";
+      reserveBtn.disabled = false;
+    }
+  }
+
+  /* ---------- Reserve ---------- */
+  reserveBtn.addEventListener("click", () => {
+    if (!place || !selected || isFull(place, selected)) return;
+    const id = place.name + "|" + selected;
+    booked[id] = reservedCount(place, selected) + 1;
+    $("successDetail").textContent = place.name + " · " + prettyDate(selected) + ". You have 30 minutes to pull in on your day.";
+    stepCalendar.classList.add("d-none");
+    reserveBtn.classList.add("d-none");
+    successBox.classList.remove("d-none");
+  });
+
+  /* ---------- Reset each time the modal opens ---------- */
+  modalEl.addEventListener("show.bs.modal", () => {
+    place = null; selected = null;
+    placeSearch.value = "";
+    renderPlaces("");
+    stepPlace.classList.remove("d-none");
+    stepCalendar.classList.add("d-none");
+    successBox.classList.add("d-none");
+    reserveBtn.classList.add("d-none");
+    reserveBtn.disabled = true;
+    box.classList.add("d-none");
+  });
+  renderPlaces("");
 })();
 </script>
 </body>
