@@ -32,7 +32,7 @@ h1,h2,h3,h4,h5,h6{color:var(--heading-color);font-family:var(--heading-font)}
 .header{--background-color:#3d4d6a;--heading-color:#fff;color:var(--default-color);background-color:var(--background-color);padding:15px 0;transition:all .5s;z-index:997}
 .header .logo{line-height:1}
 .header .logo img{max-height:36px;margin-right:8px;border-radius:6px}
-.header .logo h1{font-size:30px;margin:0;font-weight:500;color:var(--heading-color);letter-spacing:2px;text-transform:uppercase}
+.header .logo .sitename{font-family:var(--heading-font);font-size:30px;margin:0;font-weight:500;color:var(--heading-color);letter-spacing:2px;text-transform:uppercase}
 .header .btn-getstarted,.header .btn-getstarted:focus{color:var(--contrast-color);background:var(--accent-color);font-size:14px;padding:8px 25px;margin:0 0 0 30px;border-radius:50px;transition:.3s}
 .header .btn-getstarted:hover{color:var(--contrast-color);background:color-mix(in srgb,var(--accent-color),transparent 15%)}
 @media(max-width:1200px){.header .logo{order:1}.header .btn-getstarted{order:2;margin:0 15px 0 0;padding:6px 15px}.header .navmenu{order:3}}
@@ -202,6 +202,19 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 .work-process .feature-item i{color:var(--accent-color);font-size:18px;margin-right:10px}
 .work-process .feature-item span{font-size:14px;color:color-mix(in srgb,var(--default-color),transparent 15%)}
 @media(max-width:991px){.work-process .steps-image{height:220px}.work-process .steps-content{padding:30px 20px 20px}}
+/* Host section */
+.host .host-photo{max-height:500px;width:100%;max-width:300px;object-fit:cover;object-position:top;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,.12)}
+.host .host-badge{display:inline-block;background:color-mix(in srgb,var(--accent-color),transparent 85%);color:var(--heading-color);font-family:var(--heading-font);font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:14px}
+.host .host-lead{font-size:26px;font-weight:700;margin-bottom:12px}
+.host .host-step-card{background:var(--surface-color);border-radius:14px;padding:22px 18px;height:100%;box-shadow:0 5px 20px rgba(0,0,0,.06);transition:transform .3s ease,box-shadow .3s ease}
+.host .host-step-card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+.host .host-step-icon{width:42px;height:42px;border-radius:50%;background:var(--accent-color);color:var(--contrast-color);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.host .host-step-card h4{font-size:17px;font-weight:700;margin-bottom:8px}
+.host .host-step-card p{font-size:14px;margin-bottom:0;color:color-mix(in srgb,var(--default-color),transparent 15%)}
+.host .btn-host-primary{color:var(--contrast-color);background:var(--accent-color);font-family:var(--heading-font);font-weight:500;font-size:15px;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;padding:10px 26px;border-radius:50px;transition:.3s}
+.host .btn-host-primary:hover{color:var(--contrast-color);background:color-mix(in srgb,var(--accent-color),transparent 15%)}
+.host .btn-host-outline{color:var(--heading-color);border:2px solid var(--accent-color);font-family:var(--heading-font);font-weight:500;font-size:15px;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;padding:8px 24px;border-radius:50px;transition:.3s}
+.host .btn-host-outline:hover{background:var(--accent-color);color:var(--contrast-color)}
 /* CTA */
 .call-to-action{padding:120px 0;position:relative;clip-path:inset(0)}
 .call-to-action img{position:fixed;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;z-index:1}
@@ -308,7 +321,7 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 <div class="container-fluid container-xl position-relative d-flex align-items-center">
   <a href="index.html" class="logo d-flex align-items-center me-auto">
     <img src="img/primespotlogo.jpg" alt="" onerror="this.style.display='none'">
-    <h1 class="sitename">Prime Spot</h1>
+    <span class="sitename">Prime Spot</span>
   </a>
   <nav id="navmenu" class="navmenu">
     <ul>
@@ -316,6 +329,7 @@ section,.section{color:var(--default-color);background-color:var(--background-co
       <li><a href="#about">About</a></li>
       <li><a href="#services">Core Values</a></li>
       <li><a href="#work-process">Find Parking</a></li>
+      <li><a href="#host">For Hosts</a></li>
       <li><a href="#portfolio">Locations</a></li>
       <li><a href="#team">Team</a></li>
       <li class="dropdown"><a href="#"><span>More</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -555,6 +569,52 @@ section,.section{color:var(--default-color);background-color:var(--background-co
   </div>
 </section>
 
+<section id="host" class="host section light-background">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>List Your Space</h2>
+    <p>Turn an unused garage, driveway, or private lot in Baguio into steady extra income</p>
+  </div>
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+      <div class="col-lg-4 text-center" data-aos="zoom-in" data-aos-delay="100">
+        <img src="img/listingaparkingspace.jpg" class="img-fluid host-photo" alt="Listing a parking space in the Prime Spot app">
+      </div>
+      <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
+        <span class="host-badge">For Baguio Homeowners &amp; Lot Owners</span>
+        <h3 class="host-lead">Your driveway can work for you—even part-time</h3>
+        <p class="mb-4">You stay in complete control of your pricing, schedule, and gate rules. Our 30-minute arrival hold means you never waste an empty slot on no-shows.</p>
+        <div class="row gy-3 mb-4">
+          <div class="col-md-4">
+            <div class="host-step-card">
+              <div class="host-step-icon"><i class="bi bi-camera"></i></div>
+              <h4>1. Snap &amp; List</h4>
+              <p>Upload a photo of your garage or driveway, pin your spot, and add entry notes.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="host-step-card">
+              <div class="host-step-icon"><i class="bi bi-sliders"></i></div>
+              <h4>2. Set Your Rules</h4>
+              <p>Pick your hourly or daily rate and toggle availability on only when you want.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="host-step-card">
+              <div class="host-step-icon"><i class="bi bi-wallet2"></i></div>
+              <h4>3. Host &amp; Earn</h4>
+              <p>Approve bookings and receive automatic payouts via GCash or bank transfer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#contact" class="btn-host-primary"><i class="bi bi-house-add"></i> Partner With Us</a>
+          <a href="img/listingaparkingspace.jpg" class="glightbox btn-host-outline" title="Listing a Parking Space"><i class="bi bi-phone"></i> Preview Host Screen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="call-to-action" class="call-to-action section dark-background">
   <img src="img/baguiomountains.jpeg" alt="">
   <div class="container">
@@ -587,6 +647,11 @@ section,.section{color:var(--default-color);background-color:var(--background-co
         <div id="stepPlace">
           <label for="placeSearch" class="form-label small text-muted">Search a place in Baguio City</label>
           <input type="text" id="placeSearch" class="form-control" placeholder="e.g. Session Road" autocomplete="off">
+          <div class="d-flex flex-wrap gap-3 text-muted small mt-2 px-1">
+  <span><i class="bi bi-building text-primary me-1"></i>Multi-story / Covered</span>
+  <span><i class="bi bi-p-square text-info me-1"></i>Surface Lot</span>
+  <span><i class="bi bi-car-front text-success me-1"></i>On-street</span>
+</div>
           <div id="placeList" class="list-group mt-2"></div>
         </div>
 
@@ -874,7 +939,7 @@ section,.section{color:var(--default-color);background-color:var(--background-co
         <ul>
           <li><i class="bi bi-chevron-right"></i> <a href="#work-process">Public parking</a></li>
           <li><i class="bi bi-chevron-right"></i> <a href="#work-process">Private parking</a></li>
-          <li><i class="bi bi-chevron-right"></i> <a href="#why-us">List a space</a></li>
+          <li><i class="bi bi-chevron-right"></i> <a href="#host">List a space</a></li>
           <li><i class="bi bi-chevron-right"></i> <a href="#call-to-action">Discounts</a></li>
         </ul>
       </div>
@@ -1055,20 +1120,20 @@ section,.section{color:var(--default-color);background-color:var(--background-co
   const END   = { y: 2027, m: 11 };   // Dec 2027
 
   // spots = total parking spots at that place
-  const PLACES = [
-    { name: "SM City Baguio", spots: 40 },
-    { name: "Baguio Cathedral", spots: 12 },
-    { name: "Camp John Hay", spots: 30 },
-    { name: "Mines View Park", spots: 25 },
-    { name: "Session Road", spots: 15 },
-    { name: "Burnham Park", spots: 35 },
-    { name: "Baguio Center Mall", spots: 20 },
-    { name: "Porta Vaga Mall", spots: 20 },
-    { name: "Wright Park", spots: 18 },
-    { name: "Baguio Botanical Garden", spots: 16 },
-    { name: "Baguio Convention and Cultural Center", spots: 22 },
-    { name: "Dominican Hill Eco Park", spots: 14 }
-  ];
+const PLACES = [
+  { name: "SM City Baguio", spots: 40, icon: "bi-building text-primary", type: "Multi-story / Covered Parking" },
+  { name: "Baguio Cathedral", spots: 12, icon: "bi-p-square text-info", type: "Surface Parking Lot" },
+  { name: "Camp John Hay", spots: 30, icon: "bi-p-square text-info", type: "Surface Parking Lot" },
+  { name: "Mines View Park", spots: 25, icon: "bi-car-front text-success", type: "On-street / Roadside Parking" },
+  { name: "Session Road", spots: 15, icon: "bi-car-front text-success", type: "On-street Parking" },
+  { name: "Burnham Park", spots: 35, icon: "bi-p-square text-info", type: "Surface Parking Lot" },
+  { name: "Baguio Center Mall", spots: 20, icon: "bi-building text-primary", type: "Multi-story / Covered Parking" },
+  { name: "Porta Vaga Mall", spots: 20, icon: "bi-building text-primary", type: "Multi-story / Rooftop Parking" },
+  { name: "Wright Park", spots: 18, icon: "bi-p-square text-info", type: "Surface Parking Lot" },
+  { name: "Baguio Botanical Garden", spots: 16, icon: "bi-p-square text-info", type: "Surface Parking Lot" },
+  { name: "Baguio Convention and Cultural Center", spots: 22, icon: "bi-p-square text-info", type: "Surface Parking Lot" },
+  { name: "Dominican Hill Eco Park", spots: 14, icon: "bi-p-square text-info", type: "Surface Parking Lot" }
+];
 
   // Holidays = full reservations. Edit or add dates here (YYYY-MM-DD).
   const HOLIDAYS = {
@@ -1132,12 +1197,12 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 
   /* ---------- Step 1: search ---------- */
   function renderPlaces(q) {
-    const term = (q || "").trim().toLowerCase();
-    const list = PLACES.filter(p => p.name.toLowerCase().includes(term));
-    placeList.innerHTML = list.length
-      ? list.map(p => '<button type="button" class="list-group-item list-group-item-action" data-name="' + p.name + '"><i class="bi bi-geo-alt-fill"></i>' + p.name + '</button>').join("")
-      : '<div class="text-muted small p-2">No places found.</div>';
-  }
+  const term = (q || "").trim().toLowerCase();
+  const list = PLACES.filter(p => p.name.toLowerCase().includes(term));
+  placeList.innerHTML = list.length
+    ? list.map(p => '<button type="button" class="list-group-item list-group-item-action" data-name="' + p.name + '"><i class="bi ' + p.icon + ' me-2" title="' + p.type + '"></i>' + p.name + '</button>').join("")
+    : '<div class="text-muted small p-2">No places found.</div>';
+}
   placeSearch.addEventListener("input", () => renderPlaces(placeSearch.value));
   placeList.addEventListener("click", e => {
     const btn = e.target.closest("[data-name]");
