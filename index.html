@@ -1,4 +1,4 @@
-<!-- EDITED !-->
+<!-- EDITED (2)!-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,6 +125,19 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 .clients .place-slide{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--heading-font);font-weight:600;font-size:18px;color:color-mix(in srgb,var(--default-color),transparent 35%);white-space:nowrap;padding:10px 0;transition:.3s}
 .clients .place-slide i{color:var(--accent-color);font-size:22px}
 .clients .place-slide:hover{color:var(--accent-color)}
+
+.clients .swiper-slide {
+  width: auto !important;
+  flex-shrink: 0;
+}
+
+.place-slide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 6px 12px;
+}
 /* About */
 .about ul{list-style:none;padding:0}
 .about ul li{padding-bottom:5px;display:flex;align-items:center}
@@ -294,7 +307,7 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 <header id="header" class="header d-flex align-items-center fixed-top">
 <div class="container-fluid container-xl position-relative d-flex align-items-center">
   <a href="index.html" class="logo d-flex align-items-center me-auto">
-    <img src="img/primespotlogo.png" alt="" onerror="this.style.display='none'">
+    <img src="img/primespotlogo.jpg" alt="" onerror="this.style.display='none'">
     <h1 class="sitename">Prime Spot</h1>
   </a>
   <nav id="navmenu" class="navmenu">
@@ -345,8 +358,23 @@ section,.section{color:var(--default-color);background-color:var(--background-co
   <div class="container" data-aos="zoom-in">
     <div class="swiper init-swiper">
       <script type="application/json" class="swiper-config">
-      {"loop":true,"speed":600,"autoplay":{"delay":3000},"slidesPerView":"auto","breakpoints":{"320":{"slidesPerView":1,"spaceBetween":40},"480":{"slidesPerView":2,"spaceBetween":60},"640":{"slidesPerView":3,"spaceBetween":80},"992":{"slidesPerView":4,"spaceBetween":100},"1200":{"slidesPerView":5,"spaceBetween":100}}}
-      </script>
+{
+  "loop": true,
+  "speed": 600,
+  "autoplay": {
+    "delay": 3000
+  },
+  "slidesPerView": "auto",
+  "spaceBetween": 40,
+  "breakpoints": {
+    "320": { "slidesPerView": "auto", "spaceBetween": 30 },
+    "480": { "slidesPerView": "auto", "spaceBetween": 40 },
+    "640": { "slidesPerView": "auto", "spaceBetween": 50 },
+    "992": { "slidesPerView": "auto", "spaceBetween": 60 },
+    "1500": { "slidesPerView": "auto", "spaceBetween": 70 }
+  }
+}
+</script>
       <div class="swiper-wrapper align-items-center">
         <div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Session Road</div></div>
         <div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Burnham Park</div></div>
@@ -354,6 +382,12 @@ section,.section{color:var(--default-color);background-color:var(--background-co
         <div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Baguio Cathedral</div></div>
         <div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Camp John Hay</div></div>
         <div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Mines View Park</div></div>
+		<div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Baguio Center Mall</div></div>
+		<div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Porta Vaga Mall</div></div>
+		<div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Wright Park</div></div>
+		<div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Baguio Botanical Garden</div></div>
+		<div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Baguio Convention and Cultural Center</div></div>
+		<div class="swiper-slide"><div class="place-slide"><i class="bi bi-geo-alt-fill"></i>Dominican Hill Eco Park</div></div>
       </div>
     </div>
   </div>
@@ -617,8 +651,8 @@ section,.section{color:var(--default-color);background-color:var(--background-co
     <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
       <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
         <li data-filter="*" class="filter-active">All</li>
-        <li data-filter=".filter-app">Places in Baguio</li>
-        <li data-filter=".filter-baguio">Baguio</li>
+        <li data-filter=".filter-app">Landmarks</li>
+        <li data-filter=".filter-baguio">Parking spots</li>
       </ul>
       <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
         <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
@@ -675,36 +709,31 @@ section,.section{color:var(--default-color);background-color:var(--background-co
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
         <div class="team-member d-flex align-items-start">
           <div class="pic"><img src="img/team-1.jpg" class="img-fluid" alt=""></div>
-          <div class="member-info"><h4>Team Member 1</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>
-            <div class="social"><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div></div>
+          <div class="member-info"><h4>Team Member 1</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>            
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
         <div class="team-member d-flex align-items-start">
           <div class="pic"><img src="img/team-2.jpg" class="img-fluid" alt=""></div>
-          <div class="member-info"><h4>Team Member 2</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>
-            <div class="social"><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div></div>
+          <div class="member-info"><h4>Team Member 2</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>            
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
         <div class="team-member d-flex align-items-start">
           <div class="pic"><img src="img/team-3.jpg" class="img-fluid" alt=""></div>
-          <div class="member-info"><h4>Team Member 3</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>
-            <div class="social"><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div></div>
+          <div class="member-info"><h4>Team Member 3</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>            
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
         <div class="team-member d-flex align-items-start">
           <div class="pic"><img src="img/team-4.jpg" class="img-fluid" alt=""></div>
-          <div class="member-info"><h4>Team Member 4</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>
-            <div class="social"><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div></div>
+          <div class="member-info"><h4>Team Member 4</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>            
         </div>
       </div>
 	  <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
         <div class="team-member d-flex align-items-start">
           <div class="pic"><img src="img/team-4.jpg" class="img-fluid" alt=""></div>
           <div class="member-info"><h4>Team Member 5</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p>
-            <div class="social"><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-linkedin"></i></a></div></div>
         </div>
       </div>
     </div>
