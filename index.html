@@ -313,6 +313,12 @@ section,.section{color:var(--default-color);background-color:var(--background-co
 #placeList .list-group-item{cursor:pointer}
 #placeList .list-group-item i{color:var(--accent-color);margin-right:8px}
 .team .team-member .pic img{object-position:center 20%}
+/* Hover preview for places */
+#placePreview{position:fixed;z-index:3000;width:240px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+#placePreview.show{opacity:1;transform:none}
+#placePreview img{display:block;width:100%;height:150px;object-fit:cover}
+#placePreview span{display:block;padding:8px 12px;font:600 14px var(--heading-font);color:#37517e}
+.clients .place-slide{cursor:pointer}
 </style>
 </head>
 
@@ -407,7 +413,60 @@ section,.section{color:var(--default-color);background-color:var(--background-co
     </div>
   </div>
 </section>
+<script>
+(function () {
+  "use strict";
+  const PLACE_IMG = {
+    "SM City Baguio": "img/smcitybaguio.jpg",
+    "Baguio Cathedral": "img/baguiocathedral.jpg",
+    "Camp John Hay": "img/campjohnhay.jpg",
+    "Mines View Park": "img/minesviewpark.jpg",
+    "Session Road": "img/sessionroad.jpg",
+    "Burnham Park": "img/burnhampark.jpg",
+    "Baguio Center Mall": "img/centermall.jpg",
+    "Porta Vaga Mall": "img/portavaga.jpg",
+    "Wright Park": "img/wrightpark.jpg",
+    "Baguio Botanical Garden": "img/botanicalgarden.jpg",
+    "Baguio Convention and Cultural Center": "img/conventioncenter.jpg",
+    "Dominican Hill Eco Park": "img/ecoparkmirador.jpg"
+  };
 
+  const tip = document.createElement("div");
+  tip.id = "placePreview";
+  tip.innerHTML = '<img alt=""><span></span>';
+  document.body.appendChild(tip);
+  const tipImg = tip.querySelector("img"), tipName = tip.querySelector("span");
+
+  const SEL = ".place-slide, #placeList .list-group-item";
+  const targetOf = e => e.target.closest(SEL);
+
+  document.addEventListener("mouseover", e => {
+    const t = targetOf(e);
+    if (!t) return;
+    const name = t.textContent.trim();
+    if (!PLACE_IMG[name]) return;
+    tipImg.src = PLACE_IMG[name];
+    tipImg.alt = name;
+    tipName.textContent = name;
+    tip.classList.add("show");
+  });
+
+  document.addEventListener("mousemove", e => {
+    if (!tip.classList.contains("show")) return;
+    const w = 240, h = 200;
+    let x = e.clientX + 18, y = e.clientY + 18;
+    if (x + w > window.innerWidth - 8) x = e.clientX - w - 18;
+    if (y + h > window.innerHeight - 8) y = e.clientY - h - 18;
+    tip.style.left = Math.max(8, x) + "px";
+    tip.style.top = Math.max(8, y) + "px";
+  });
+
+  document.addEventListener("mouseout", e => {
+    const t = targetOf(e);
+    if (t && !t.contains(e.relatedTarget)) tip.classList.remove("show");
+  });
+})();
+</script>
 <section id="about" class="about section">
   <div class="container section-title" data-aos="fade-up"><h2>About Us</h2></div>
   <div class="container">
@@ -774,31 +833,31 @@ section,.section{color:var(--default-color);background-color:var(--background-co
     <div class="row gy-4">
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
         <div class="team-member d-flex align-items-start">
-          <div class="pic"><img src="isaiah.jpg" class="img-fluid" alt="Fianza, Isaiah Francis M."></div>
+          <div class="pic"><img src="img/isaiah.jpg" class="img-fluid" alt="Fianza, Isaiah Francis M."></div>
           <div class="member-info"><h4>Fianza, Isaiah Francis M.</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p></div>
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
         <div class="team-member d-flex align-items-start">
-          <div class="pic"><img src="renzer.jpg" class="img-fluid" alt="Cordero, Renzer Shiero M."></div>
+          <div class="pic"><img src="img/renzer.jpg" class="img-fluid" alt="Cordero, Renzer Shiero M."></div>
           <div class="member-info"><h4>Cordero, Renzer Shiero M.</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p></div>
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
         <div class="team-member d-flex align-items-start">
-          <div class="pic"><img src="jeth.jpg" class="img-fluid" alt="Quevedo, Jeth Knight Royce S."></div>
+          <div class="pic"><img src="img/jeth.jpg" class="img-fluid" alt="Quevedo, Jeth Knight Royce S."></div>
           <div class="member-info"><h4>Quevedo, Jeth Knight Royce S.</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p></div>
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
         <div class="team-member d-flex align-items-start">
-          <div class="pic"><img src="gaius.jpg" class="img-fluid" alt="Tagel, Gaius A."></div>
+          <div class="pic"><img src="img/gaius.jpg" class="img-fluid" alt="Tagel, Gaius A."></div>
           <div class="member-info"><h4>Tagel, Gaius A.</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p></div>
         </div>
       </div>
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
         <div class="team-member d-flex align-items-start">
-          <div class="pic"><img src="sebastian.jpg" class="img-fluid" alt="Erguiza, Sebastian C."></div>
+          <div class="pic"><img src="img/sebastian.jpg" class="img-fluid" alt="Erguiza, Sebastian C."></div>
           <div class="member-info"><h4>Erguiza, Sebastian C.</h4><span>Role</span><p>Short line about what this person does for Prime Spot.</p></div>
         </div>
       </div>
